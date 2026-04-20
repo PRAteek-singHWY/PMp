@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepSense AI – Prototype</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --bg2: #111827;
+            --bg3: #1a2235;
+            --bg4: #232f48;
+            --accent: #4f8ef7;
+            --accent2: #7c3aed;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --red: #ef4444;
+            --text: #f0f4ff;
+            --text2: #8b9ab8;
+            --text3: #4b5a7a;
+            --border: rgba(79, 142, 247, 0.15);
+            --border2: rgba(79, 142, 247, 0.3);
+            --card: #131d30;
+            --radius: 12px;
+            --radius2: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 14, 26, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg3);
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .nav-tab {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text2);
+            transition: all 0.2s;
+            border: none;
+            background: none;
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: var(--bg4);
+            color: var(--text);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-plan {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: rgba(79, 142, 247, 0.15);
+            color: var(--accent);
+            font-weight: 600;
+            border: 1px solid rgba(79, 142, 247, 0.3);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f8ef7, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ── ONBOARDING ── */
+        .onb-wrap {
+            min-height: calc(100vh - 65px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .onb-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 540px;
+            width: 100%;
+        }
+
+        .onb-step {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .onb-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .onb-sub {
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .onb-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 32px;
+        }
+
+        .onb-dot {
+            flex: 1;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--bg4);
+        }
+
+        .onb-dot.done {
+            background: var(--accent);
+        }
+
+        .onb-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            border-radius: 99px;
+            border: 1px solid var(--border2);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text2);
+            background: var(--bg3);
+            transition: all 0.15s;
+        }
+
+        .chip.sel {
+            background: rgba(79, 142, 247, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .chip:hover:not(.sel) {
+            border-color: var(--text3);
+            color: var(--text);
+        }
+
+        .diff-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .diff-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius2);
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: var(--bg3);
+        }
+
+        .diff-card .d-emoji {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .diff-card .d-label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .diff-card .d-sub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+
+        .diff-card.sel {
+            border-color: var(--accent);
+            background: rgba(79, 142, 247, 0.08);
+        }
+
+        .diff-card.sel .d-label {
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius2);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: #3b7de8;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: default;
+            transform: none;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .co-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            background: var(--bg3);
+            transition: all 0.15s;
+        }
+
+        .co-card.sel {
+            border-color: var(--accent);
+            background: rgba(79, 142, 247, 0.1);
+            color: var(--accent);
+        }
+
+        .co-card:hover:not(.sel) {
+            border-color: var(--text3);
+        }
+
+        /* ── INTERVIEW ROOM ── */
+        .room-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: calc(100vh - 65px);
+        }
+
+        .room-left {
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .room-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg2);
+        }
+
+        .room-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: rgba(79, 142, 247, 0.15);
+            color: var(--accent);
+        }
+
+        .timer {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--amber);
+        }
+
+        .timer.urgent {
+            color: var(--red);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .room-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px;
+        }
+
+        .ai-msg {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .ai-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .ai-bubble {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 14px;
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .ai-bubble strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .ai-bubble .hint {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid var(--amber);
+            font-size: 12.5px;
+            color: #d4a017;
+        }
+
+        .user-msg {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .user-bubble {
+            background: rgba(79, 142, 247, 0.15);
+            border: 1px solid rgba(79, 142, 247, 0.3);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            max-width: 80%;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .room-chat-input {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg2);
+        }
+
+        .chat-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Sora', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent);
+        }
+
+        .chat-send {
+            padding: 10px 16px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .room-right {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .editor-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg2);
+        }
+
+        .editor-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .editor-area {
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            line-height: 1.7;
+            background: var(--bg);
+            color: #cdd6f4;
+            border: none;
+            outline: none;
+            padding: 20px;
+            resize: none;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        .line-nums {
+            color: var(--text3);
+            user-select: none;
+        }
+
+        .kw {
+            color: #cba6f7;
+        }
+
+        .fn {
+            color: #89b4fa;
+        }
+
+        .str {
+            color: #a6e3a1;
+        }
+
+        .num {
+            color: #fab387;
+        }
+
+        .cmt {
+            color: #585b70;
+        }
+
+        .editor-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg2);
+        }
+
+        .complexity-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .cx-item {
+            font-size: 12px;
+        }
+
+        .cx-label {
+            color: var(--text2);
+        }
+
+        .cx-val {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            margin-left: 4px;
+        }
+
+        .btn-submit {
+            padding: 10px 22px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #0da271;
+            transform: translateY(-1px);
+        }
+
+        .btn-run {
+            padding: 10px 16px;
+            background: var(--bg3);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ── FEEDBACK ── */
+        .feedback-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .feedback-hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .score-num {
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1;
+        }
+
+        .score-denom {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .score-meta h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .score-meta p {
+            font-size: 14px;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+
+        .score-bars {
+            flex: 1;
+        }
+
+        .score-dim {
+            margin-bottom: 10px;
+        }
+
+        .score-dim-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+        }
+
+        .score-dim-label {
+            color: var(--text2);
+        }
+
+        .score-dim-val {
+            font-weight: 600;
+        }
+
+        .bar-track {
+            height: 6px;
+            background: var(--bg4);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .fb-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .fb-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text2);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fb-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .fb-item-icon {
+            font-size: 14px;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .code-snippet {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            line-height: 1.6;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+
+        .suggest-card {
+            background: linear-gradient(135deg, rgba(79, 142, 247, 0.08), rgba(124, 58, 237, 0.08));
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .suggest-card p {
+            font-size: 14px;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+
+        .suggest-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(79, 142, 247, 0.1);
+        }
+
+        .btn-success {
+            padding: 10px 20px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ── DASHBOARD ── */
+        .dash-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .dash-greeting {
+            margin-bottom: 28px;
+        }
+
+        .dash-greeting h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .dash-greeting p {
+            font-size: 14px;
+            color: var(--text2);
+        }
+
+        .countdown-bar {
+            background: linear-gradient(90deg, rgba(79, 142, 247, 0.12), rgba(124, 58, 237, 0.12));
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .countdown-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .countdown-days {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .countdown-info {
+            font-size: 13px;
+            color: var(--text2);
+        }
+
+        .countdown-info strong {
+            color: var(--text);
+            display: block;
+            font-size: 15px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text2);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-val {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .stat-change {
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .stat-change.up {
+            color: var(--green);
+        }
+
+        .stat-change.down {
+            color: var(--red);
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .dash-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .dash-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text2);
+            margin-bottom: 16px;
+        }
+
+        .streak-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .streak-day {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .streak-day.done {
+            background: rgba(79, 142, 247, 0.25);
+            color: var(--accent);
+        }
+
+        .streak-day.today {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .streak-day.empty {
+            background: var(--bg4);
+            color: var(--text3);
+        }
+
+        .streak-day.skip {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+        }
+
+        .heatmap-item {
+            border-radius: 6px;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .heatmap-item .h-topic {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .heatmap-item .h-score {
+            color: var(--text2);
+        }
+
+        .heatmap-item.hot {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .heatmap-item.warm {
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        .heatmap-item.cold {
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .heatmap-item.hot .h-topic {
+            color: var(--green);
+        }
+
+        .heatmap-item.warm .h-topic {
+            color: var(--amber);
+        }
+
+        .heatmap-item.cold .h-topic {
+            color: var(--red);
+        }
+
+        .sessions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .session-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .session-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .session-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .session-icon.dsa {
+            background: rgba(79, 142, 247, 0.15);
+        }
+
+        .session-icon.behav {
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .session-icon.sys {
+            background: rgba(124, 58, 237, 0.12);
+        }
+
+        .session-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .session-info p {
+            font-size: 12px;
+            color: var(--text2);
+        }
+
+        .session-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .session-score {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .session-score.hi {
+            color: var(--green);
+        }
+
+        .session-score.mid {
+            color: var(--amber);
+        }
+
+        .session-score.lo {
+            color: var(--red);
+        }
+
+        .upgrade-banner {
+            background: linear-gradient(135deg, rgba(79, 142, 247, 0.12), rgba(124, 58, 237, 0.18));
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .upgrade-banner h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .upgrade-banner p {
+            font-size: 13px;
+            color: var(--text2);
+        }
+
+        .btn-upgrade {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ── PRICING ── */
+        .pricing-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .pricing-header h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-header p {
+            font-size: 15px;
+            color: var(--text2);
+        }
+
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            color: var(--text2);
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: var(--bg4);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle-switch.on {
+            background: var(--accent);
+        }
+
+        .toggle-knob {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: left 0.2s;
+        }
+
+        .toggle-switch.on .toggle-knob {
+            left: 22px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .plan-card.popular {
+            border-color: var(--accent);
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-price {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .plan-price .curr {
+            font-size: 18px;
+            font-weight: 600;
+            vertical-align: top;
+            margin-top: 8px;
+            display: inline-block;
+            color: var(--text2);
+        }
+
+        .plan-period {
+            font-size: 13px;
+            color: var(--text2);
+            margin-bottom: 20px;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 11px;
+            border: 1.5px solid var(--border2);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .plan-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .plan-card.popular .plan-btn {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .plan-features {
+            list-style: none;
+        }
+
+        .plan-features li {
+            font-size: 13px;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: var(--text2);
+            line-height: 1.45;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li .check {
+            color: var(--green);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .plan-features li .cross {
+            color: var(--text3);
+            flex-shrink: 0;
+        }
+
+        /* LOADING overlay */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 14, 26, 0.9);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .loading-overlay h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .loading-overlay p {
+            font-size: 14px;
+            color: var(--text2);
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: bounce 1.2s infinite;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* util */
+        .tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 99px;
+        }
+
+        .tag.dsa {
+            background: rgba(79, 142, 247, 0.15);
+            color: var(--accent);
+        }
+
+        .tag.easy {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--green);
+        }
+
+        .tag.med {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--amber);
+        }
+
+        .tag.hard {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            PrepSense<span>AI</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab" onclick="goScreen('onboarding')">Onboarding</button>
+            <button class="nav-tab active" onclick="goScreen('dashboard')">Dashboard</button>
+            <button class="nav-tab" onclick="goScreen('interview')">Interview Room</button>
+            <button class="nav-tab" onclick="goScreen('feedback')">Feedback Report</button>
+            <button class="nav-tab" onclick="goScreen('pricing')">Pricing</button>
+        </div>
+        <div class="nav-right">
+            <span class="badge-plan">Free Plan</span>
+            <div class="avatar">AK</div>
+        </div>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ═══════ ONBOARDING ═══════ -->
+    <div class="screen active" id="screen-onboarding">
+        <div class="onb-wrap">
+            <div class="onb-card">
+                <div id="onb-page1">
+                    <div class="onb-step">Step 1 of 3</div>
+                    <h1 class="onb-title">Welcome to PrepSense AI</h1>
+                    <p class="onb-sub">Let's personalise your interview prep in 60 seconds. Tell us about your target
+                        role.</p>
+                    <div class="onb-progress">
+                        <div class="onb-dot done"></div>
+                        <div class="onb-dot"></div>
+                        <div class="onb-dot"></div>
+                    </div>
+                    <div class="onb-label">Which companies are you targeting?</div>
+                    <div class="companies-grid" id="co-grid">
+                        <div class="co-card" onclick="toggleCo(this)">Google</div>
+                        <div class="co-card sel" onclick="toggleCo(this)">Flipkart</div>
+                        <div class="co-card" onclick="toggleCo(this)">Microsoft</div>
+                        <div class="co-card sel" onclick="toggleCo(this)">Zomato</div>
+                        <div class="co-card" onclick="toggleCo(this)">Amazon</div>
+                        <div class="co-card" onclick="toggleCo(this)">Paytm</div>
+                        <div class="co-card" onclick="toggleCo(this)">Swiggy</div>
+                        <div class="co-card" onclick="toggleCo(this)">Adobe</div>
+                    </div>
+                    <div class="onb-label">Focus topics</div>
+                    <div class="chip-group">
+                        <div class="chip sel" onclick="this.classList.toggle('sel')">Arrays & Hashing</div>
+                        <div class="chip sel" onclick="this.classList.toggle('sel')">Trees & Graphs</div>
+                        <div class="chip" onclick="this.classList.toggle('sel')">Dynamic Programming</div>
+                        <div class="chip" onclick="this.classList.toggle('sel')">System Design</div>
+                        <div class="chip" onclick="this.classList.toggle('sel')">Behavioural</div>
+                        <div class="chip sel" onclick="this.classList.toggle('sel')">Sliding Window</div>
+                    </div>
+                    <button class="btn-primary" onclick="nextOnb()">Continue →</button>
+                </div>
+
+                <div id="onb-page2" style="display:none">
+                    <div class="onb-step">Step 2 of 3</div>
+                    <h1 class="onb-title">Set your difficulty</h1>
+                    <p class="onb-sub">We'll adapt as you improve. Start where you're comfortable.</p>
+                    <div class="onb-progress">
+                        <div class="onb-dot done"></div>
+                        <div class="onb-dot done"></div>
+                        <div class="onb-dot"></div>
+                    </div>
+                    <div class="diff-row">
+                        <div class="diff-card sel" onclick="selectDiff(this)">
+                            <div class="d-emoji">🌱</div>
+                            <div class="d-label">Easy</div>
+                            <div class="d-sub">LeetCode Easy</div>
+                        </div>
+                        <div class="diff-card" onclick="selectDiff(this)">
+                            <div class="d-emoji">⚡</div>
+                            <div class="d-label">Medium</div>
+                            <div class="d-sub">Most interviews</div>
+                        </div>
+                        <div class="diff-card" onclick="selectDiff(this)">
+                            <div class="d-emoji">🔥</div>
+                            <div class="d-label">Hard</div>
+                            <div class="d-sub">FAANG level</div>
+                        </div>
+                    </div>
+                    <div class="onb-label">When is your placement season?</div>
+                    <div class="chip-group">
+                        <div class="chip sel">Within 4 weeks</div>
+                        <div class="chip"
+                            onclick="document.querySelectorAll('#onb-page2 .chip').forEach(c=>c.classList.remove('sel')); this.classList.add('sel')">
+                            1–2 months</div>
+                        <div class="chip"
+                            onclick="document.querySelectorAll('#onb-page2 .chip').forEach(c=>c.classList.remove('sel')); this.classList.add('sel')">
+                            3–6 months</div>
+                        <div class="chip"
+                            onclick="document.querySelectorAll('#onb-page2 .chip').forEach(c=>c.classList.remove('sel')); this.classList.add('sel')">
+                            Just exploring</div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:8px">
+                        <button class="btn-primary"
+                            style="background:var(--bg3);color:var(--text);border:1px solid var(--border)"
+                            onclick="prevOnb()">← Back</button>
+                        <button class="btn-primary" onclick="nextOnb()">Continue →</button>
+                    </div>
+                </div>
+
+                <div id="onb-page3" style="display:none">
+                    <div class="onb-step">Step 3 of 3</div>
+                    <h1 class="onb-title">You're all set, Aryan! 🎉</h1>
+                    <p class="onb-sub">PrepSense has built your personalised prep plan. You have <strong
+                            style="color:var(--amber)">26 days</strong> until placement season.</p>
+                    <div class="onb-progress">
+                        <div class="onb-dot done"></div>
+                        <div class="onb-dot done"></div>
+                        <div class="onb-dot done"></div>
+                    </div>
+                    <div
+                        style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:24px;">
+                        <div
+                            style="font-size:13px;color:var(--text2);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">
+                            Your AI-generated plan</div>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                                <span>Week 1–2 · Arrays, Strings, Sliding Window</span>
+                                <span class="tag dsa">DSA</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                                <span>Week 3 · Trees, Graphs, BFS/DFS</span>
+                                <span class="tag dsa">DSA</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                                <span>Week 4 · System Design + Behavioural</span>
+                                <span class="tag"
+                                    style="background:rgba(16,185,129,0.12);color:var(--green)">Mixed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary"
+                        onclick="goScreen('dashboard'); showToast('🚀 Dashboard ready! Your first AI session awaits.')">Start
+                        My First Mock Interview →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ DASHBOARD ═══════ -->
+    <div class="screen" id="screen-dashboard">
+        <div class="dash-wrap">
+            <div class="dash-greeting">
+                <h1>Good morning, Aryan 👋</h1>
+                <p>You've completed 7 sessions this week. Keep the streak going!</p>
+            </div>
+
+            <div class="countdown-bar">
+                <div class="countdown-left">
+                    <div class="countdown-days">26</div>
+                    <div class="countdown-info">
+                        <strong>Days to Placement Season</strong>
+                        Target: Flipkart SDE-1 + Zomato Backend
+                    </div>
+                </div>
+                <div style="text-align:right">
+                    <div style="font-size:13px;color:var(--text2);margin-bottom:8px;">Daily goal: 2 sessions</div>
+                    <div style="display:flex;gap:8px;justify-content:flex-end">
+                        <button class="btn-primary" style="padding:9px 18px;width:auto;font-size:13px"
+                            onclick="goScreen('interview');showToast('Starting DSA Mock Session...')">Start Mock
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Total Sessions</div>
+                    <div class="stat-val">42</div>
+                    <div class="stat-change up">↑ 8 this week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg Score</div>
+                    <div class="stat-val" style="color:var(--amber)">7.2</div>
+                    <div class="stat-change up">↑ +0.4 from last week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Current Streak</div>
+                    <div class="stat-val" style="color:var(--green)">🔥 7</div>
+                    <div class="stat-change up">Personal best!</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Offer Readiness</div>
+                    <div class="stat-val" style="color:var(--accent)">68%</div>
+                    <div class="stat-change up">↑ +12% this month</div>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="dash-card-title">7-Day Streak</div>
+                    <div class="streak-row">
+                        <div class="streak-day done">M</div>
+                        <div class="streak-day done">T</div>
+                        <div class="streak-day skip">W</div>
+                        <div class="streak-day done">T</div>
+                        <div class="streak-day done">F</div>
+                        <div class="streak-day done">S</div>
+                        <div class="streak-day today">S</div>
+                    </div>
+                    <div style="margin-top:14px;font-size:12px;color:var(--text2);">💡 You missed Wednesday — practice 3
+                        sessions today to recover.</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-title">Topic Heatmap (Weak → Strong)</div>
+                    <div class="heatmap-grid">
+                        <div class="heatmap-item cold">
+                            <div class="h-topic">DP</div>
+                            <div class="h-score">4.1</div>
+                        </div>
+                        <div class="heatmap-item cold">
+                            <div class="h-topic">Graphs</div>
+                            <div class="h-score">4.8</div>
+                        </div>
+                        <div class="heatmap-item warm">
+                            <div class="h-topic">Trees</div>
+                            <div class="h-score">5.9</div>
+                        </div>
+                        <div class="heatmap-item warm">
+                            <div class="h-topic">Greedy</div>
+                            <div class="h-score">6.2</div>
+                        </div>
+                        <div class="heatmap-item hot">
+                            <div class="h-topic">Arrays</div>
+                            <div class="h-score">8.1</div>
+                        </div>
+                        <div class="heatmap-item hot">
+                            <div class="h-topic">Strings</div>
+                            <div class="h-score">7.8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">
+                Recent Sessions</div>
+            <div class="sessions-list">
+                <div class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon dsa">🧩</div>
+                        <div class="session-info">
+                            <h4>Two Sum (Variants)</h4>
+                            <p>DSA · Arrays · 28 min · Today, 10:14 AM</p>
+                        </div>
+                    </div>
+                    <div class="session-right">
+                        <span class="tag easy">Easy</span>
+                        <span class="session-score hi">9/10</span>
+                        <button class="btn-outline" style="font-size:12px;padding:6px 12px"
+                            onclick="goScreen('feedback')">View Report</button>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon dsa">🧩</div>
+                        <div class="session-info">
+                            <h4>Longest Substring Without Repeating</h4>
+                            <p>DSA · Sliding Window · 32 min · Yesterday, 9:02 PM</p>
+                        </div>
+                    </div>
+                    <div class="session-right">
+                        <span class="tag med">Medium</span>
+                        <span class="session-score mid">6/10</span>
+                        <button class="btn-outline" style="font-size:12px;padding:6px 12px"
+                            onclick="goScreen('feedback')">View Report</button>
+                    </div>
+                </div>
+                <div class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon behav">💬</div>
+                        <div class="session-info">
+                            <h4>Behavioural — Tell me about a conflict</h4>
+                            <p>Behavioural · STAR format · 24 min · 2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="session-right">
+                        <span class="tag" style="background:rgba(16,185,129,0.12);color:var(--green)">Behav</span>
+                        <span class="session-score hi">7/10</span>
+                        <button class="btn-outline" style="font-size:12px;padding:6px 12px"
+                            onclick="goScreen('feedback')">View Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upgrade-banner">
+                <div>
+                    <h3>Unlock Company-Specific Tracks 🚀</h3>
+                    <p>Get Flipkart, Zomato & Google pattern banks + resume review with Plus plan.</p>
+                </div>
+                <button class="btn-upgrade" onclick="goScreen('pricing')">Upgrade to Plus – ₹299/mo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ INTERVIEW ROOM ═══════ -->
+    <div class="screen" id="screen-interview">
+        <div class="room-wrap">
+            <!-- LEFT: AI Chat -->
+            <div class="room-left">
+                <div class="room-header">
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <span class="room-tag">DSA · Arrays</span>
+                        <span class="room-tag" style="background:rgba(124,58,237,0.15);color:#a78bfa">Flipkart
+                            Pattern</span>
+                    </div>
+                    <div class="timer" id="timer">22:47</div>
+                </div>
+                <div class="room-content" id="chat-messages">
+                    <div class="ai-msg">
+                        <div class="ai-avatar">AI</div>
+                        <div class="ai-bubble">
+                            <strong>PrepSense AI Interviewer</strong><br><br>
+                            Hello! I'm your AI interviewer today. Let's start with a classic problem that Flipkart
+                            frequently asks.<br><br>
+                            <strong>Problem: Two Sum</strong><br><br>
+                            Given an array of integers <code
+                                style="background:var(--bg4);padding:1px 5px;border-radius:4px;font-family:'JetBrains Mono',monospace">nums</code>
+                            and an integer <code
+                                style="background:var(--bg4);padding:1px 5px;border-radius:4px;font-family:'JetBrains Mono',monospace">target</code>,
+                            return indices of the two numbers such that they add up to target.<br><br>
+                            You may assume that each input would have <strong>exactly one solution</strong>, and you may
+                            not use the same element twice.<br><br>
+                            <div class="hint">💡 Tip: Walk me through your approach before coding. Think aloud — that's
+                                what interviewers evaluate.</div>
+                        </div>
+                    </div>
+                    <div class="user-msg">
+                        <div class="user-bubble">I'll use a HashMap. For each element, I check if (target - nums[i])
+                            exists in the map. If yes, return both indices. If not, add nums[i] to the map. This gives
+                            O(n) time.</div>
+                    </div>
+                    <div class="ai-msg">
+                        <div class="ai-avatar">AI</div>
+                        <div class="ai-bubble">
+                            Great thinking! The hash map approach is optimal. A few follow-up questions to probe
+                            deeper:<br><br>
+                            1. What's the <strong>space complexity</strong> of your approach?<br>
+                            2. How would you handle <strong>duplicate values</strong> in the array?<br>
+                            3. Can you code this up now?
+                        </div>
+                    </div>
+                </div>
+                <div class="room-chat-input">
+                    <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Sessions remaining today: <strong
+                            style="color:var(--amber)">2 of 3</strong> (Free plan)</div>
+                    <div class="chat-row">
+                        <input class="chat-input" id="chat-in" placeholder="Think aloud — explain your approach..."
+                            onkeydown="if(event.key==='Enter')sendChat()" />
+                        <button class="chat-send" onclick="sendChat()">Send ↵</button>
+                    </div>
+                </div>
+            </div>
+            <!-- RIGHT: Code Editor -->
+            <div class="room-right">
+                <div class="editor-header">
+                    <div class="editor-header-left">
+                        <span style="font-size:13px;font-weight:600">solution.py</span>
+                        <span class="lang-badge">Python 3</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <button class="btn-run" onclick="showToast('▶ Running test cases...')">▶ Run</button>
+                        <button class="btn-submit" onclick="submitCode()">Submit Solution</button>
+                    </div>
+                </div>
+                <textarea class="editor-area" id="code-editor" spellcheck="false">def twoSum(nums: list[int], target: int) -> list[int]:
+    # HashMap approach - O(n) time, O(n) space
+    seen = {}
+    
+    for i, num in enumerate(nums):
+        complement = target - num
+        
+        if complement in seen:
+            return [seen[complement], i]
+        
+        seen[num] = i
+    
+    return []  # No solution found
+
+
+# Test cases
+print(twoSum([2, 7, 11, 15], 9))   # Expected: [0, 1]
+print(twoSum([3, 2, 4], 6))        # Expected: [1, 2]
+print(twoSum([3, 3], 6))           # Expected: [0, 1]</textarea>
+                <div class="editor-footer">
+                    <div class="complexity-row">
+                        <div class="cx-item"><span class="cx-label">Time:</span><span class="cx-val">O(n)</span></div>
+                        <div class="cx-item"><span class="cx-label">Space:</span><span class="cx-val">O(n)</span></div>
+                        <div class="cx-item"><span class="cx-label">Tests:</span><span class="cx-val"
+                                style="color:var(--green)">3/3 ✓</span></div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <span style="font-size:12px;color:var(--text2)">Language:</span>
+                        <select
+                            style="background:var(--bg3);color:var(--text);border:1px solid var(--border2);border-radius:6px;padding:4px 8px;font-size:12px;font-family:inherit">
+                            <option>Python 3</option>
+                            <option>Java</option>
+                            <option>C++</option>
+                            <option>JavaScript</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ FEEDBACK REPORT ═══════ -->
+    <div class="screen" id="screen-feedback">
+        <div class="feedback-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+                <div>
+                    <div style="font-size:12px;color:var(--text2);margin-bottom:4px;">Session Report · Today, 10:44 AM ·
+                        28 min</div>
+                    <h1 style="font-size:22px;font-weight:700">Two Sum – AI Feedback Report</h1>
+                </div>
+                <div style="display:flex;gap:8px">
+                    <button class="btn-outline" onclick="showToast('📄 PDF report downloaded!')">Download PDF</button>
+                    <button class="btn-success"
+                        onclick="goScreen('interview');showToast('Starting next problem...')">Next Problem →</button>
+                </div>
+            </div>
+
+            <div class="feedback-hero">
+                <div class="score-row">
+                    <div class="score-circle">
+                        <div class="score-num">9</div>
+                        <div class="score-denom">/ 10</div>
+                    </div>
+                    <div style="flex:1">
+                        <div class="score-meta" style="margin-bottom:16px">
+                            <h2>Excellent Performance! 🏆</h2>
+                            <p>You demonstrated strong problem-solving instinct with the optimal HashMap approach. Minor
+                                gaps in edge-case articulation and complexity analysis verbally.</p>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                            <div>
+                                <div class="score-dim">
+                                    <div class="score-dim-head"><span class="score-dim-label">Correctness</span><span
+                                            class="score-dim-val" style="color:var(--green)">10/10</span></div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:100%;background:var(--green)"></div>
+                                    </div>
+                                </div>
+                                <div class="score-dim">
+                                    <div class="score-dim-head"><span class="score-dim-label">Complexity
+                                            Analysis</span><span class="score-dim-val"
+                                            style="color:var(--amber)">7/10</span></div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:70%;background:var(--amber)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="score-dim">
+                                    <div class="score-dim-head"><span class="score-dim-label">Communication</span><span
+                                            class="score-dim-val" style="color:var(--accent)">8/10</span></div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:80%;background:var(--accent)"></div>
+                                    </div>
+                                </div>
+                                <div class="score-dim">
+                                    <div class="score-dim-head"><span class="score-dim-label">Edge Cases</span><span
+                                            class="score-dim-val" style="color:var(--amber)">8/10</span></div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width:80%;background:var(--amber)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-grid">
+                <div class="fb-card">
+                    <div class="fb-card-title">✅ What you did well</div>
+                    <div class="fb-item"><span class="fb-item-icon">✓</span>Immediately identified the optimal O(n)
+                        HashMap approach — skipped brute force entirely.</div>
+                    <div class="fb-item"><span class="fb-item-icon">✓</span>Clean, readable Python code with clear
+                        variable names and inline comment.</div>
+                    <div class="fb-item"><span class="fb-item-icon">✓</span>Thought aloud during the planning phase —
+                        excellent interview behaviour.</div>
+                    <div class="fb-item"><span class="fb-item-icon">✓</span>Wrote and ran 3 test cases including edge
+                        case [3,3].</div>
+                </div>
+                <div class="fb-card">
+                    <div class="fb-card-title">⚠️ Areas to improve</div>
+                    <div class="fb-item"><span class="fb-item-icon">△</span>Did not explicitly state space complexity
+                        O(n) during verbal explanation.</div>
+                    <div class="fb-item"><span class="fb-item-icon">△</span>Did not discuss the two-pointer O(1) space
+                        approach (sorted array variant).</div>
+                    <div class="fb-item"><span class="fb-item-icon">△</span>Missed edge case: empty array or
+                        single-element array — worth a quick mention.</div>
+                    <div class="fb-item"><span class="fb-item-icon">△</span>Could add early return if len(nums) < 2 for
+                            defensive coding.</div>
+                    </div>
+                    <div class="fb-card">
+                        <div class="fb-card-title">💡 AI suggested improvement</div>
+                        <p style="font-size:13px;color:var(--text2);margin-bottom:10px">For the sorted-array follow-up,
+                            consider the two-pointer approach:</p>
+                        <div class="code-snippet">
+                            <span class="kw">def</span> <span class="fn">twoSum_sorted</span>(nums, target):
+                            left, right = <span class="num">0</span>, len(nums) - <span class="num">1</span>
+                            <span class="kw">while</span> left < right: s=nums[left] + nums[right] <span class="kw">
+                                if</span> s == target: <span class="kw">return</span> [left, right]
+                                <span class="kw">elif</span> s < target: left +=<span class="num">1</span>
+                                    <span class="kw">else</span>: right -= <span class="num">1</span>
+                        </div>
+                    </div>
+                    <div class="fb-card">
+                        <div class="fb-card-title">📊 Flipkart pattern analysis</div>
+                        <div class="fb-item"><span class="fb-item-icon" style="color:var(--green)">●</span>This problem
+                            appeared in 73% of Flipkart SDE-1 rounds (last 12 months).</div>
+                        <div class="fb-item"><span class="fb-item-icon" style="color:var(--amber)">●</span>Flipkart
+                            often extends to: 3Sum, 4Sum, subarray sum variants.</div>
+                        <div class="fb-item"><span class="fb-item-icon" style="color:var(--accent)">●</span>Your
+                            communication score (8/10) matches Flipkart's bar for clearing the screening round.</div>
+                    </div>
+                </div>
+
+                <div class="suggest-card">
+                    <div>
+                        <h3>Recommended next: 3Sum (Medium)</h3>
+                        <p>Based on your Two Sum performance, this is the natural progression. Flipkart SDE-1 pattern.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:10px">
+                        <button class="btn-outline" onclick="showToast('Saved to practice list!')">Save for
+                            later</button>
+                        <button class="btn-success" onclick="goScreen('interview');showToast('Loading 3Sum...')">Solve
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ PRICING ═══════ -->
+        <div class="screen" id="screen-pricing">
+            <div class="pricing-wrap">
+                <div class="pricing-header">
+                    <h2>Simple, honest pricing</h2>
+                    <p>Cancel anytime. No surprise charges. Every rupee goes toward your offer.</p>
+                </div>
+                <div class="pricing-toggle">
+                    <span class="toggle-label">Monthly</span>
+                    <div class="toggle-switch" id="tog" onclick="this.classList.toggle('on');togglePricing()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span class="toggle-label">Annual <span
+                            style="color:var(--green);font-weight:700;font-size:12px">Save 20%</span></span>
+                </div>
+                <div class="pricing-grid">
+                    <div class="plan-card">
+                        <div class="plan-name">Free</div>
+                        <div class="plan-price">₹<span id="p-free">0</span></div>
+                        <div class="plan-period">forever free</div>
+                        <button class="plan-btn" onclick="showToast('You are on the Free plan.')">Current Plan</button>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span>3 AI mock sessions/week</li>
+                            <li><span class="check">✓</span>DSA problems only</li>
+                            <li><span class="check">✓</span>Basic feedback report</li>
+                            <li><span class="cross">✗</span>No session history</li>
+                            <li><span class="cross">✗</span>No company tracks</li>
+                            <li><span class="cross">✗</span>No speech mode</li>
+                        </ul>
+                    </div>
+                    <div class="plan-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="plan-name">Plus</div>
+                        <div class="plan-price"><span class="curr">₹</span><span id="p-plus">299</span></div>
+                        <div class="plan-period" id="pp-period">per month</div>
+                        <button class="plan-btn" onclick="showToast('🚀 Redirecting to checkout...')">Upgrade to
+                            Plus</button>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span>Unlimited sessions</li>
+                            <li><span class="check">✓</span>All round types (DSA, Behavioural, System Design)</li>
+                            <li><span class="check">✓</span>Full feedback reports + 30-day history</li>
+                            <li><span class="check">✓</span>Topic heatmap & weak area detection</li>
+                            <li><span class="check">✓</span>Daily streak & placement countdown</li>
+                            <li><span class="cross">✗</span>Company-specific tracks</li>
+                        </ul>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-price"><span class="curr">₹</span><span id="p-pro">599</span></div>
+                        <div class="plan-period">per month</div>
+                        <button class="plan-btn" onclick="showToast('🔥 Redirecting to Pro checkout...')">Get
+                            Pro</button>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span>Everything in Plus</li>
+                            <li><span class="check">✓</span>Company-specific tracks (Flipkart, Google, Zomato, Amazon)
+                            </li>
+                            <li><span class="check">✓</span>Resume review by AI</li>
+                            <li><span class="check">✓</span>Peer leaderboard access</li>
+                            <li><span class="check">✓</span>Priority support</li>
+                            <li><span class="check">✓</span>Speech interview mode (coming Q3)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    style="text-align:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 28px;">
+                    <div style="font-size:15px;font-weight:700;margin-bottom:4px;">College Bundle — ₹15,000/month per
+                        college</div>
+                    <div style="font-size:13px;color:var(--text2);margin-bottom:12px;">Unlimited students · Admin
+                        dashboard · Placement analytics · For TPOs & Placement Cells</div>
+                    <button class="btn-outline" onclick="showToast('📧 Our team will reach out within 24 hrs!')">Contact
+                        for College Bundle</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let timerInterval;
+            let seconds = 22 * 60 + 47;
+            let isAnnual = false;
+
+            function goScreen(name) {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById('screen-' + name).classList.add('active');
+                document.querySelectorAll('.nav-tab').forEach((t, i) => {
+                    const names = ['onboarding', 'dashboard', 'interview', 'feedback', 'pricing'];
+                    t.classList.toggle('active', names[i] === name);
+                });
+                if (name === 'interview') startTimer();
+                else stopTimer();
+                window.scrollTo(0, 0);
+            }
+
+            function startTimer() {
+                stopTimer();
+                timerInterval = setInterval(() => {
+                    if (seconds <= 0) { stopTimer(); return; }
+                    seconds--;
+                    const m = Math.floor(seconds / 60);
+                    const s = seconds % 60;
+                    const el = document.getElementById('timer');
+                    el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                    el.classList.toggle('urgent', seconds < 180);
+                }, 1000);
+            }
+            function stopTimer() { if (timerInterval) clearInterval(timerInterval); }
+
+            function showToast(msg) {
+                const t = document.getElementById('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3000);
+            }
+
+            let onbPage = 1;
+            function nextOnb() {
+                document.getElementById('onb-page' + onbPage).style.display = 'none';
+                onbPage++;
+                document.getElementById('onb-page' + onbPage).style.display = 'block';
+            }
+            function prevOnb() {
+                document.getElementById('onb-page' + onbPage).style.display = 'none';
+                onbPage--;
+                document.getElementById('onb-page' + onbPage).style.display = 'block';
+            }
+
+            function toggleCo(el) { el.classList.toggle('sel'); }
+            function selectDiff(el) {
+                document.querySelectorAll('.diff-card').forEach(c => c.classList.remove('sel'));
+                el.classList.add('sel');
+            }
+
+            const aiResponses = [
+                "Good point! Now can you code that up in the editor and walk me through it step by step?",
+                "Interesting. What happens if the array is empty or has only one element? How would you handle that edge case?",
+                "Nice thinking! And if I asked you to do this in O(1) extra space — assuming the array is sorted — how would your approach change?",
+                "That's the right direction. One more thing — how would you test this code? What test cases would you write beyond the obvious ones?",
+                "Excellent! You've covered the core problem well. Final question: can you explain the trade-off between the brute force O(n²) and your HashMap approach in terms of real-world implications?"
+            ];
+            let aiIdx = 0;
+
+            function sendChat() {
+                const inp = document.getElementById('chat-in');
+                const msg = inp.value.trim();
+                if (!msg) return;
+                const container = document.getElementById('chat-messages');
+                const userDiv = document.createElement('div');
+                userDiv.className = 'user-msg';
+                userDiv.innerHTML = `<div class="user-bubble">${msg}</div>`;
+                container.appendChild(userDiv);
+                inp.value = '';
+                container.scrollTop = container.scrollHeight;
+                setTimeout(() => {
+                    const resp = aiResponses[aiIdx % aiResponses.length];
+                    aiIdx++;
+                    const aiDiv = document.createElement('div');
+                    aiDiv.className = 'ai-msg';
+                    aiDiv.innerHTML = `<div class="ai-avatar">AI</div><div class="ai-bubble">${resp}</div>`;
+                    container.appendChild(aiDiv);
+                    container.scrollTop = container.scrollHeight;
+                }, 900);
+            }
+
+            function submitCode() {
+                showToast('⏳ AI is evaluating your solution...');
+                setTimeout(() => {
+                    goScreen('feedback');
+                    showToast('✅ Feedback ready! Score: 9/10');
+                }, 2000);
+            }
+
+            function togglePricing() {
+                isAnnual = !isAnnual;
+                document.getElementById('p-plus').textContent = isAnnual ? '239' : '299';
+                document.getElementById('p-pro').textContent = isAnnual ? '479' : '599';
+                document.getElementById('pp-period').textContent = isAnnual ? 'per month, billed annually' : 'per month';
+            }
+
+            // Init — show dashboard by default
+            document.addEventListener('DOMContentLoaded', () => {
+                goScreen('dashboard');
+            });
+        </script>
+</body>
+
+</html>
